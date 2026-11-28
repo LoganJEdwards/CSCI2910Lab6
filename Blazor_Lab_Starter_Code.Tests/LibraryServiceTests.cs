@@ -1,12 +1,13 @@
-﻿
+
 using Blazor_Lab_Starter_Code.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Blazor_Lab_Starter_Code.Tests
 {
-    public class LibraryServiceTests : IDisposable
+    [TestClass]
+    public class LibraryServiceTests
     {
         private readonly string testDirectory;
         private readonly LibraryService service;
@@ -33,7 +34,7 @@ namespace Blazor_Lab_Starter_Code.Tests
         }
 
         // BOOK TESTS
-        [Fact]
+        [TestMethod]
         public void AddBook_AddsBookToLibrary()
         {
             // Arrange
@@ -45,14 +46,14 @@ namespace Blazor_Lab_Starter_Code.Tests
             service.AddBook(title, author, isbn);
 
             // Assert
-            Assert.Single(service.Books);
-            Assert.Equal(title, service.Books[0].Title);
-            Assert.Equal(author, service.Books[0].Author);
-            Assert.Equal(isbn, service.Books[0].ISBN);
-            Assert.Equal(1, service.Books[0].Id);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual(title, service.Books[0].Title);
+            Assert.AreEqual(author, service.Books[0].Author);
+            Assert.AreEqual(isbn, service.Books[0].ISBN);
+            Assert.AreEqual(1, service.Books[0].Id);
         }
 
-        [Fact]
+        [TestMethod]
         public void EditBook_UpdatesExistingBook()
         {
             // Arrange
@@ -67,14 +68,14 @@ namespace Blazor_Lab_Starter_Code.Tests
             );
 
             // Assert
-            Assert.True(result);
-            Assert.Single(service.Books);
-            Assert.Equal("The Lord of the Rings", service.Books[0].Title);
-            Assert.Equal("J.R.R. Tolkien", service.Books[0].Author);
-            Assert.Equal("987654321", service.Books[0].ISBN);
+            Assert.IsTrue(result);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual("The Lord of the Rings", service.Books[0].Title);
+            Assert.AreEqual("J.R.R. Tolkien", service.Books[0].Author);
+            Assert.AreEqual("987654321", service.Books[0].ISBN);
         }
 
-        [Fact]
+        [TestMethod]
         public void EditBook_ReturnsFalseForInvalidId()
         {
             // Arrange
@@ -89,12 +90,12 @@ namespace Blazor_Lab_Starter_Code.Tests
             );
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.Books);
-            Assert.Equal("The Hobbit", service.Books[0].Title);
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual("The Hobbit", service.Books[0].Title);
         }
 
-        [Fact]
+        [TestMethod]
         public void DeleteBook_RemovesExistingBook()
         {
             // Arrange
@@ -104,11 +105,11 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.DeleteBook(1);
 
             // Assert
-            Assert.True(result);
-            Assert.Empty(service.Books);
+            Assert.IsTrue(result);
+            Assert.AreEqual(0, service.Books.Count);
         }
 
-        [Fact]
+        [TestMethod]
         public void DeleteBook_ReturnsFalseForInvalidId()
         {
             // Arrange
@@ -118,11 +119,11 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.DeleteBook(999);
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.Books);
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.Books.Count);
         }
 
-        [Fact]
+        [TestMethod]
         public void ReadBooks_LoadsBooksFromCsv()
         {
             // Arrange
@@ -132,12 +133,12 @@ namespace Blazor_Lab_Starter_Code.Tests
             service.ReadBooks();
 
             // Assert
-            Assert.Single(service.Books);
-            Assert.Equal("The Hobbit", service.Books[0].Title);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual("The Hobbit", service.Books[0].Title);
         }
 
         // USER TESTS
-        [Fact]
+        [TestMethod]
         public void AddUser_AddsUserToLibrary()
         {
             // Arrange
@@ -148,13 +149,13 @@ namespace Blazor_Lab_Starter_Code.Tests
             service.AddUser(name, email);
 
             // Assert
-            Assert.Single(service.Users);
-            Assert.Equal(name, service.Users[0].Name);
-            Assert.Equal(email, service.Users[0].Email);
-            Assert.Equal(1, service.Users[0].Id);
+            Assert.AreEqual(1, service.Users.Count);
+            Assert.AreEqual(name, service.Users[0].Name);
+            Assert.AreEqual(email, service.Users[0].Email);
+            Assert.AreEqual(1, service.Users[0].Id);
         }
 
-        [Fact]
+        [TestMethod]
         public void EditUser_UpdatesExistingUser()
         {
             // Arrange
@@ -168,13 +169,13 @@ namespace Blazor_Lab_Starter_Code.Tests
             );
 
             // Assert
-            Assert.True(result);
-            Assert.Single(service.Users);
-            Assert.Equal("Jane Smith", service.Users[0].Name);
-            Assert.Equal("jane@example.com", service.Users[0].Email);
+            Assert.IsTrue(result);
+            Assert.AreEqual(1, service.Users.Count);
+            Assert.AreEqual("Jane Smith", service.Users[0].Name);
+            Assert.AreEqual("jane@example.com", service.Users[0].Email);
         }
 
-        [Fact]
+        [TestMethod]
         public void EditUser_ReturnsFalseForInvalidId()
         {
             // Arrange
@@ -188,12 +189,12 @@ namespace Blazor_Lab_Starter_Code.Tests
             );
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.Users);
-            Assert.Equal("John Smith", service.Users[0].Name);
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.Users.Count);
+            Assert.AreEqual("John Smith", service.Users[0].Name);
         }
 
-        [Fact]
+        [TestMethod]
         public void DeleteUser_RemovesExistingUser()
         {
             // Arrange
@@ -203,11 +204,11 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.DeleteUser(1);
 
             // Assert
-            Assert.True(result);
-            Assert.Empty(service.Users);
+            Assert.IsTrue(result);
+            Assert.AreEqual(0, service.Users.Count);
         }
 
-        [Fact]
+        [TestMethod]
         public void DeleteUser_ReturnsFalseForInvalidId()
         {
             // Arrange
@@ -217,11 +218,11 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.DeleteUser(999);
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.Users);
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.Users.Count);
         }
 
-        [Fact]
+        [TestMethod]
         public void ReadUsers_LoadsUsersFromCsv()
         {
             // Arrange
@@ -231,11 +232,11 @@ namespace Blazor_Lab_Starter_Code.Tests
             service.ReadUsers();
 
             // Assert
-            Assert.Single(service.Users);
-            Assert.Equal("John Smith", service.Users[0].Name);
+            Assert.AreEqual(1, service.Users.Count);
+            Assert.AreEqual("John Smith", service.Users[0].Name);
         }
 
-        [Fact]
+        [TestMethod]
         public void DeleteUser_ReturnsFalseWhenUserHasBorrowedBooks()
         {
             // Arrange
@@ -247,12 +248,12 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.DeleteUser(1);
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.Users);
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.Users.Count);
         }
 
         // BORROW BOOK TESTS
-        [Fact]
+        [TestMethod]
         public void BorrowBook_MovesBookToUser()
         {
             // Arrange
@@ -263,16 +264,16 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.BorrowBook(1, 1);
 
             // Assert
-            Assert.True(result);
-            Assert.Empty(service.Books);
-            Assert.Single(service.GetBorrowedBooks(service.Users[0]));
-            Assert.Equal(
+            Assert.IsTrue(result);
+            Assert.AreEqual(0, service.Books.Count);
+            Assert.AreEqual(1, service.GetBorrowedBooks(service.Users[0]).Count);
+            Assert.AreEqual(
                 "The Hobbit",
                 service.GetBorrowedBooks(service.Users[0])[0].Title
             );
         }
 
-        [Fact]
+        [TestMethod]
         public void BorrowBook_ReturnsFalseForInvalidIds()
         {
             // Arrange
@@ -284,13 +285,13 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool invalidUserResult = service.BorrowBook(1, 999);
 
             // Assert
-            Assert.False(invalidBookResult);
-            Assert.False(invalidUserResult);
-            Assert.Single(service.Books);
-            Assert.Empty(service.GetBorrowedBooks(service.Users[0]));
+            Assert.IsFalse(invalidBookResult);
+            Assert.IsFalse(invalidUserResult);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual(0, service.GetBorrowedBooks(service.Users[0]).Count);
         }
 
-        [Fact]
+        [TestMethod]
         public void BorrowBook_ReturnsFalseWhenBookIsAlreadyBorrowed()
         {
             // Arrange
@@ -304,13 +305,13 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.BorrowBook(1, 2);
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.GetBorrowedBooks(service.Users[0]));
-            Assert.Empty(service.GetBorrowedBooks(service.Users[1]));
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.GetBorrowedBooks(service.Users[0]).Count);
+            Assert.AreEqual(0, service.GetBorrowedBooks(service.Users[1]).Count);
         }
 
         // RETURN BOOK TESTS
-        [Fact]
+        [TestMethod]
         public void ReturnBook_ReturnsBookToLibrary()
         {
             // Arrange
@@ -326,13 +327,13 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.ReturnBook(1, borrowedBook);
 
             // Assert
-            Assert.True(result);
-            Assert.Single(service.Books);
-            Assert.Empty(service.GetBorrowedBooks(service.Users[0]));
-            Assert.Equal("The Hobbit", service.Books[0].Title);
+            Assert.IsTrue(result);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual(0, service.GetBorrowedBooks(service.Users[0]).Count);
+            Assert.AreEqual("The Hobbit", service.Books[0].Title);
         }
 
-        [Fact]
+        [TestMethod]
         public void ReturnBook_ReturnsFalseForUnborrowedBook()
         {
             // Arrange
@@ -345,12 +346,12 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.ReturnBook(1, book);
 
             // Assert
-            Assert.False(result);
-            Assert.Single(service.Books);
-            Assert.Empty(service.GetBorrowedBooks(service.Users[0]));
+            Assert.IsFalse(result);
+            Assert.AreEqual(1, service.Books.Count);
+            Assert.AreEqual(0, service.GetBorrowedBooks(service.Users[0]).Count);
         }
 
-        [Fact]
+        [TestMethod]
         public void ReturnBook_ReturnsFalseForInvalidUserId()
         {
             // Arrange
@@ -366,13 +367,13 @@ namespace Blazor_Lab_Starter_Code.Tests
             bool result = service.ReturnBook(999, borrowedBook);
 
             // Assert
-            Assert.False(result);
-            Assert.Empty(service.Books);
-            Assert.Single(service.GetBorrowedBooks(service.Users[0]));
+            Assert.IsFalse(result);
+            Assert.AreEqual(0, service.Books.Count);
+            Assert.AreEqual(1, service.GetBorrowedBooks(service.Users[0]).Count);
         }
 
         // PERSISTENCE TESTS
-        [Fact]
+        [TestMethod]
         public void AddBook_SavesBookToCsv()
         {
             // Arrange
@@ -391,11 +392,11 @@ namespace Blazor_Lab_Starter_Code.Tests
             var books = newService.Books;
 
             // Assert
-            Assert.Single(books);
-            Assert.Equal("The Hobbit", books[0].Title);
+            Assert.AreEqual(1, books.Count);
+            Assert.AreEqual("The Hobbit", books[0].Title);
         }
 
-        [Fact]
+        [TestMethod]
         public void AddUser_SavesUserToCsv()
         {
             // Arrange
@@ -414,12 +415,14 @@ namespace Blazor_Lab_Starter_Code.Tests
             var users = newService.Users;
 
             // Assert
-            Assert.Single(users);
-            Assert.Equal("John Smith", users[0].Name);
+            Assert.AreEqual(1, users.Count);
+            Assert.AreEqual("John Smith", users[0].Name);
         }
 
         // CLEANUP
-        public void Dispose()
+        // CLEANUP
+        [TestCleanup]
+        public void Cleanup()
         {
             if (Directory.Exists(testDirectory))
             {
