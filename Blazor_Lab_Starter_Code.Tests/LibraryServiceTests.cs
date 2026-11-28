@@ -419,7 +419,12 @@ namespace Blazor_Lab_Starter_Code.Tests
             Assert.AreEqual("John Smith", users[0].Name);
         }
 
-        // CLEANUP
+        [TestMethod]
+        public void IntentionalFailure_Test()
+        {
+            Assert.AreEqual(1, 2);
+        }
+
         // CLEANUP
         [TestCleanup]
         public void Cleanup()
