@@ -1,0 +1,42 @@
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.staticwebassets.runtime.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.staticwebassets.endpoints.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.exe
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Data\Books.csv
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Data\Users.csv
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.deps.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.runtimeconfig.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.dll
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\bin\Debug\net10.0\Blazor Lab Starter Code.pdb
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\EmbeddedAttribute.cs
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\ValidatableTypeAttribute.cs
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.AssemblyInfoInputs.cache
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.AssemblyInfo.cs
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.csproj.CoreCompileInputs.cache
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\scopedcss\bundle\Blazor Lab Starter Code.styles.css
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\scopedcss\projectbundle\Blazor Lab Starter Code.bundle.scp.css
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\ml85mgmj0u-{0}-4bstlhegci-4bstlhegci.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\ad29j0rvcw-{0}-bpk8xqwxhs-bpk8xqwxhs.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\m2t9kx4ahk-{0}-8inm30yfxf-8inm30yfxf.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\yjgywajug7-{0}-wv5pkkifso-wv5pkkifso.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\cf8yz7xp6x-{0}-whefm3rrpu-whefm3rrpu.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\rcodofmr2d-{0}-kyitu4x8cy-kyitu4x8cy.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\drj4fk0ojp-{0}-misilqhffn-misilqhffn.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\compressed\xwnudmssp1-{0}-misilqhffn-misilqhffn.gz
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.dll
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\refint\Blazor Lab Starter Code.dll
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.pdb
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\Blazor Lab Starter Code.genruntimeconfig.cache
+C:\Users\Logan Edwards\schoolDocs\Fall2026\CSCI2910\lab5\Blazor Lab Starter Code\obj\Debug\net10.0\ref\Blazor Lab Starter Code.dll

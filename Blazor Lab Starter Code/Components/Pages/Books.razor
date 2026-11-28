@@ -1,0 +1,158 @@
+
+@page "/books"
+@rendermode InteractiveServer
+
+@using Blazor_Lab_Starter_Code.Models
+@using Blazor_Lab_Starter_Code.Services
+@inject LibraryService Library
+
+<PageTitle>Manage Books</PageTitle>
+
+<h1>Manage Books</h1>
+
+<h3>@(editingBook == null ? "Add a Book" : "Edit Book")</h3>
+
+<div class="mb-3">
+    <label>Title</label>
+    <input class="form-control" @bind="title" />
+</div>
+
+<div class="mb-3">
+    <label>Author</label>
+    <input class="form-control" @bind="author" />
+</div>
+
+<div class="mb-3">
+    <label>ISBN</label>
+    <input class="form-control" @bind="isbn" />
+</div>
+
+<button class="btn btn-primary" @onclick="SaveBook">
+    @(editingBook == null ? "Add Book" : "Save Changes")
+</button>
+
+@if (editingBook != null)
+{
+    <button class="btn btn-secondary ms-2" @onclick="CancelEdit">
+        Cancel
+    </button>
+}
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <p class="mt-3">@message</p>
+}
+
+<hr />
+
+<h3>Available Books</h3>
+
+@if (Library.Books.Count == 0)
+{
+    <p>No available books found.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Library.Books)
+            {
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.ISBN</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning"
+                                @onclick="() => StartEdit(book)">
+                            Edit
+                        </button>
+
+                        <button class="btn btn-sm btn-danger ms-1"
+                                @onclick="() => DeleteBook(book.Id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private string title = string.Empty;
+    private string author = string.Empty;
+    private string isbn = string.Empty;
+
+    private Book? editingBook;
+    private string message = string.Empty;
+
+    private void SaveBook()
+    {
+        if (string.IsNullOrWhiteSpace(title) ||
+            string.IsNullOrWhiteSpace(author) ||
+            string.IsNullOrWhiteSpace(isbn))
+        {
+            message = "Please fill in all fields.";
+            return;
+        }
+
+        if (editingBook == null)
+        {
+            Library.AddBook(title, author, isbn);
+            message = "Book added successfully.";
+        }
+        else
+        {
+            Library.EditBook(editingBook.Id, title, author, isbn);
+            message = "Book updated successfully.";
+        }
+
+        ClearForm();
+    }
+
+    private void StartEdit(Book book)
+    {
+        editingBook = book;
+        title = book.Title;
+        author = book.Author;
+        isbn = book.ISBN;
+        message = string.Empty;
+    }
+
+    private void DeleteBook(int id)
+    {
+        bool deleted = Library.DeleteBook(id);
+
+        message = deleted
+            ? "Book deleted successfully."
+            : "Book could not be found.";
+
+        if (editingBook?.Id == id)
+        {
+            ClearForm();
+        }
+    }
+
+    private void CancelEdit()
+    {
+        ClearForm();
+    }
+
+    private void ClearForm()
+    {
+        title = string.Empty;
+        author = string.Empty;
+        isbn = string.Empty;
+        editingBook = null;
+    }
+}
